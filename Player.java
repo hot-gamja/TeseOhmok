@@ -1,4 +1,4 @@
-package ohmok;
+package TestOmack;
 
 public class Player {
 	String name;

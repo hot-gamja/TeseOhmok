@@ -1,4 +1,4 @@
-package ohmok;
+package TestOmack;
 
 public class Board {
 	int size;
@@ -16,7 +16,7 @@ public class Board {
 	public void print() {
 		// 보드 내용 출력 (각 행 앞에 행 번호 표시)
 		for (int row = 0; row < size; row++) {
-			System.out.printf("%2d ", row + 1);  // 행 번호 (1부터 시작)
+			System.out.printf("%2d ", row);  // 행 번호 (0부터 시작)
 			for (int col = 0; col < size; col++) {
 				System.out.print(" " + map[row][col]);
 			}
@@ -44,19 +44,21 @@ public class Board {
 	}
 	//승리체크
 	boolean checkWin(int r, int c, String stone) {
-		
+		// stone 형식을 맵에 저장된 형식과 맞춤 (" O " 또는 " X ")
+		String formattedStone = " " + stone + " ";
+
 		int[][] dirs = {{0,1} ,{1,0},{1,1},{-1,1} };
-		
+
 		for (int [] d: dirs) {
 			int dr = d[0];
 			int dc = d[1];
-			int count =1 ; // 현재 놓은 돌 
-			
+			int count =1 ; // 현재 놓은 돌
+
 			int nr = r + dr;
 			int nc = c + dc;
-			
+
 			// + 방향 돌 세기
-			while (inBounds(nr, nc) && map[nr][nc].equals(stone)) {
+			while (inBounds(nr, nc) && map[nr][nc].equals(formattedStone)) {
 				count++;
 				nr += dr;
 				nc += dc;
@@ -64,14 +66,14 @@ public class Board {
 			// - 방향 돌 세기
 			nr = r - dr;
 			nc = c - dc;
-			
-			while (inBounds(nr, nc) && map[nr][nc].equals(stone)) {
+
+			while (inBounds(nr, nc) && map[nr][nc].equals(formattedStone)) {
 				count++;
 				nr -= dr;
 				nc -= dc;
 			}
-			// 돌 5개 이상 승리 ture로  return
-			if(count >= 5) {
+			// 정확히 5개일 때만 승리
+			if(count == 5) {
 				return true;
 			}
 		}

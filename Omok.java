@@ -1,4 +1,4 @@
-package ohmok;
+package TestOmack;
 
 import java.util.Scanner;
 // p1 -> 입력( , ) -> 빈칸여부 -> 넣고 -> 출력 -> 승리x -> p2
@@ -18,36 +18,34 @@ public class Omok {
 	    	board.print();
 	    	
 	    	while(true) {
-	    		 System.out.printf("[%s/%s] 차례입니다. (행 열) 입력 → ", current.name, current.stone);
+	    		 System.out.printf("[%s/%s] 차례입니다. (열 행) 입력 → ", current.name, current.stone);
 	             String line = sc.nextLine().trim(); // 한 줄 입력
 
 	             if (line.isEmpty()) {
-	                 System.out.println("빈 입력입니다. 예) 10 A");
+	                 System.out.println("빈 입력입니다. 예) A 10");
 	                 continue;
 	             }
 	             String[] parts = line.split("\\s+");
 	             if(parts.length !=2) {
-	            	 System.out.println("행과 열을 공백 하나로 구분. 예) 10 A");
+	            	 System.out.println("열과 행을 공백 하나로 구분. 예) A 10");
 	            	 continue;
 	             }
 
 	             int r, c;
 	             // try-catch사용
 	             try {
-	            	 // 행 번호: 1부터 시작하므로 -1 해줌
-					 // 걍 0으로 변경함
-					r = Integer.parseInt(parts[0]);
-	            	//r = Integer.parseInt(parts[0]) - 1;
-
 	            	 // 열: 알파벳을 숫자로 변환 (A=0, B=1, ...)
-	            	 String colInput = parts[1].toUpperCase();
+	            	 String colInput = parts[0].toUpperCase();
 	            	 if (colInput.length() != 1 || colInput.charAt(0) < 'A' || colInput.charAt(0) > 'Z') {
-	            		 System.out.println("열은 알파벳(A-Z)으로 입력하세요. 예) 10 A");
+	            		 System.out.println("열은 알파벳(A-Z)으로 입력하세요. 예) A 10");
 	            		 continue;
 	            	 }
 	            	 c = colInput.charAt(0) - 'A';
+
+	            	 // 행 번호: 0부터 시작
+					 r = Integer.parseInt(parts[1]);
 	             }catch (NumberFormatException e) {
-	                 System.out.println("올바른 형식으로 입력하세요. 예) 10 A");
+	                 System.out.println("올바른 형식으로 입력하세요. 예) A 10");
 	                 continue;
 	             }
 	             //유효성 검사
